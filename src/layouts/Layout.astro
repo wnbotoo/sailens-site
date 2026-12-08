@@ -1,23 +1,391 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css';
+import { copy, getPath, localeMeta, locales, publicReportNote, type Locale, type PageKind } from '../i18n';
+import { appSource, issueForm, privateReport, release, securityPolicy } from '../site';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  locale: Locale;
+  page: PageKind;
+  title: string;
+  description: string;
+}
+
+const { locale, page, title, description } = Astro.props;
+const meta = localeMeta[locale];
+const t = copy[locale];
+const currentPath = getPath(locale, page);
+const homePath = getPath(locale, 'home');
+const privacyPath = getPath(locale, 'privacy');
+const isHome = page === 'home';
+const navLinkClass = [
+  'inline-flex min-h-11 items-center text-[0.9rem] text-muted-foreground',
+  'transition-[color] duration-150 ease-[ease] hover:text-foreground',
+  'aria-[current=page]:font-semibold aria-[current=page]:text-foreground',
+  'aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[0.4em]',
+].join(' ');
+const iconButtonClass = [
+  'inline-grid size-11 shrink-0 cursor-pointer appearance-none place-items-center rounded-[0.55rem]',
+  'border-0 bg-transparent text-muted-foreground hover:bg-soft hover:text-foreground',
+  'transition-[background-color,color] duration-150 ease-[ease]',
+].join(' ');
+const footerHeadingClass = 'mb-[0.85rem] font-heading text-[0.95rem] font-semibold text-foreground';
+const cjkFontQuery =
+  locale === 'zh'
+    ? '&family=Noto+Sans+SC:wght@400;500;600;700'
+    : locale === 'ja'
+      ? '&family=Noto+Sans+JP:wght@400;500;600;700'
+      : '';
+const fontsUrl = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700${cjkFontQuery}&display=swap`;
+---
+
+<!doctype html>
+<html lang={meta.htmlLang} class="bg-background text-foreground">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={new URL(currentPath, Astro.site)} />
+    {locales.map((loc) => (
+      <link
+        rel="alternate"
+        hreflang={localeMeta[loc].hreflang}
+        href={new URL(getPath(loc, page), Astro.site)}
+      />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(getPath('en', page), Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/sailens-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href={fontsUrl}
+      rel="preload"
+      as="style"
+      onload="this.onload=null; this.rel='stylesheet'"
+    />
+    <noscript>
+      <link href={fontsUrl} rel="stylesheet" />
+    </noscript>
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const [lightMeta, darkMeta] = document.querySelectorAll('meta[name="theme-color"]');
+        const colors = { light: lightMeta.content, dark: darkMeta.content };
+        let preference;
+        let toggle;
+
+        try {
+          const saved = localStorage.getItem('sailens-theme');
+          if (saved === 'light' || saved === 'dark') preference = saved;
+        } catch {}
+
+        const syncTheme = () => {
+          const theme = preference ?? (systemTheme.matches ? 'dark' : 'light');
+          root.dataset.theme = theme;
+          lightMeta.content = darkMeta.content = colors[theme];
+          toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
+        };
+
+        syncTheme();
+        systemTheme.addEventListener('change', syncTheme);
+        document.addEventListener('DOMContentLoaded', () => {
+          toggle = document.getElementById('theme-toggle');
+          syncTheme();
+          toggle.addEventListener('click', () => {
+            preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            try {
+              localStorage.setItem('sailens-theme', preference);
+            } catch {}
+            syncTheme();
+          });
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      class:list={[
+        'absolute start-4 top-3 z-50 rounded-full bg-accent px-[1.1rem] py-[0.7rem]',
+        '-translate-y-[calc(100%_+_1.5rem)] font-semibold text-accent-foreground focus:translate-y-0',
+      ]}
+      href="#main-content"
+    >{t.skipToContent}</a>
+    <header class="border-b border-border py-[1.15rem]">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5">
+        <a
+          class:list={[
+            'order-1 inline-flex min-h-11 flex-none items-center gap-[0.65rem] font-heading',
+            'text-[1.2rem] font-bold tracking-[-0.025em] text-foreground',
+            'transition-colors duration-150 hover:text-accent',
+          ]}
+          href={homePath}
+          aria-current={isHome ? 'page' : undefined}
+        >
+          <img class="flex-none" src="/sailens-icon.svg" width="30" height="30" alt="" />
+          <span lang="en" translate="no">Sailens</span>
+        </a>
+
+        <nav
+          class:list={[
+            'order-2 ms-auto flex flex-wrap items-center gap-x-[clamp(1rem,2vw,1.6rem)] gap-y-1',
+            'compact-nav:order-3 compact-nav:ms-0 compact-nav:w-full',
+          ]}
+          aria-label={t.navLabel}
+        >
+          <a class={navLinkClass} href={`${homePath}#safety`}>{t.nav.safety}</a>
+          <a class={navLinkClass} href={release.url}>
+            {t.nav.download}<span class="ms-1" aria-hidden="true">↗</span>
+          </a>
+          <a class={navLinkClass} href={privacyPath} aria-current={isHome ? undefined : 'page'}>{t.nav.privacy}</a>
+        </nav>
+
+        <div
+          class:list={[
+            'order-3 inline-flex items-center gap-[0.25rem] border-s border-border ps-3',
+            'compact-nav:order-2 compact-nav:border-s-0 compact-nav:ps-0',
+          ]}
+        >
+          <div class="relative" data-lang-dropdown>
+            <button
+              type="button"
+              class:list={[
+                'group inline-flex min-h-11 cursor-pointer appearance-none items-center gap-[0.4rem]',
+                'rounded-[0.55rem] border-0 bg-transparent px-[0.65rem] py-0',
+                '[font-family:inherit] text-[0.82rem] font-medium text-muted-foreground hover:bg-soft hover:text-foreground',
+                'aria-expanded:bg-soft aria-expanded:text-foreground',
+                'transition-[background-color,color] duration-150 ease-[ease]',
+              ]}
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="language-menu"
+              aria-label={`${meta.shortLabel} · ${t.langLabel}`}
+              data-lang-trigger
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span>{meta.shortLabel}</span>
+              <svg class="transition-transform duration-150 ease-[ease] group-aria-expanded:rotate-180" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+
+            <div
+              id="language-menu"
+              class:list={[
+                'absolute start-0 top-[calc(100%_+_0.4rem)] z-40 w-[min(8.75rem,calc(100vw_-_1rem))]',
+                'rounded-[0.7rem] border border-solid border-border bg-surface p-[0.3rem] shadow-popover',
+              ]}
+              role="menu"
+              aria-label={t.langLabel}
+              hidden
+              data-lang-menu
+            >
+              {locales.map((loc) => (
+                <a
+                  role="menuitem"
+                  href={getPath(loc, page)}
+                  lang={localeMeta[loc].htmlLang}
+                  hreflang={localeMeta[loc].hreflang}
+                  aria-current={loc === locale ? 'page' : undefined}
+                  tabindex="-1"
+                  class:list={[
+                    'flex min-h-11 items-center justify-between gap-3 rounded-[0.45rem] px-[0.65rem]',
+                    'text-[0.85rem] text-muted-foreground hover:bg-soft hover:text-foreground',
+                    'transition-[background-color,color] duration-[120ms] ease-[ease]',
+                    'aria-[current=page]:font-semibold aria-[current=page]:text-foreground',
+                  ]}
+                >
+                  <span>{localeMeta[loc].nativeLabel}</span>
+                  {loc === locale && (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <a
+            class={iconButtonClass}
+            href={appSource}
+            aria-label={t.nav.githubAria}
+            title="GitHub"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.09.73-.28.73-.55v-1.84c-3.03.64-3.67-1.46-3.67-1.46-.55-1.29-1.28-1.65-1.28-1.65-.92-.65.1-.65.1-.65 1.1 0 1.73 1.1 1.73 1.1.92 1.65 2.57 1.2 3.21.92a2 2 0 0 1 .64-1.47c-2.47-.27-5.04-1.19-5.04-5.5 0-1.1.46-2.1 1.2-2.84a3.76 3.76 0 0 1 0-2.93s.91-.28 3.11 1.1c1.8-.49 3.7-.49 5.5 0 2.1-1.38 3.02-1.1 3.02-1.1a3.76 3.76 0 0 1 0 2.93c.83.74 1.2 1.74 1.2 2.94 0 4.21-2.57 5.13-5.04 5.4.45.37.82.92.82 2.02v3.03c0 .27.1.64.73.55A11 11 0 0 0 12 1.27" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class={iconButtonClass}
+            id="theme-toggle"
+            aria-label={t.darkModeLabel}
+            aria-pressed="false"
+            title={t.darkModeLabel}
+          >
+            <svg class="dark:hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="hidden dark:block" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-border bg-soft pt-[clamp(2.75rem,5vw,4rem)] pb-8" id="feedback">
+      <div class="wrap">
+        <div class="grid grid-cols-2 gap-x-[4.5rem] gap-y-9 pb-9 compact-content:grid-cols-1">
+          <section aria-labelledby="footer-license">
+            <h2 id="footer-license" class={footerHeadingClass}>{t.footer.licenseTitle}</h2>
+            <p class="max-w-[42ch] text-sm/[1.65] text-muted-foreground">{t.footer.licenseNote}</p>
+            <div class="mt-2">
+              <a class="contact-link" href={appSource}>
+                {t.footer.repoLink} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+
+          <section aria-labelledby="footer-feedback">
+            <h2 id="footer-feedback" class={footerHeadingClass}>{t.footer.feedbackTitle}</h2>
+            <ul class="list-none p-0">
+              <li>
+                <a class="contact-link" href={issueForm} aria-describedby="footer-public-report">
+                  {t.footer.issueLink} <span aria-hidden="true">↗</span>
+                </a>
+                <p id="footer-public-report" class="mb-2 max-w-[42ch] text-sm/[1.65] text-muted-foreground">
+                  {publicReportNote[locale]}
+                </p>
+              </li>
+              <li><a class="contact-link" href={privateReport}>{t.footer.privateReportLink} <span aria-hidden="true">↗</span></a></li>
+              <li><a class="contact-link" href={securityPolicy}>{t.footer.securityPolicyLink} <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </section>
+        </div>
+
+        <div
+          class:list={[
+            'flex flex-wrap items-center justify-between gap-x-6 gap-y-3',
+            'border-t border-border pt-6 text-[0.84rem] text-muted-foreground',
+          ]}
+        >
+          <p>{t.footer.statement}</p>
+          <a
+            class:list={[
+              'inline-flex min-h-11 items-center font-medium text-foreground hover:text-accent',
+              'aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[0.35em]',
+            ]}
+            href={privacyPath}
+            aria-current={isHome ? undefined : 'page'}
+          >{t.footer.privacy}</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const dropdown = document.querySelector('[data-lang-dropdown]');
+        const trigger = dropdown?.querySelector('[data-lang-trigger]');
+        const menu = dropdown?.querySelector('[data-lang-menu]');
+        if (dropdown && trigger && menu) {
+          const items = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+
+          const positionMenu = () => {
+            if (menu.hidden) return;
+
+            const { left, right } = dropdown.getBoundingClientRect();
+            const width = menu.offsetWidth;
+            const edgeGap = 8;
+            const maxLeft = document.documentElement.clientWidth - width - edgeGap;
+            const menuLeft = Math.max(edgeGap, Math.min(right - width, maxLeft));
+            menu.style.insetInlineStart = `${menuLeft - left}px`;
+          };
+
+          const setOpen = (open) => {
+            trigger.setAttribute('aria-expanded', String(open));
+            menu.hidden = !open;
+            if (open) positionMenu();
+          };
+
+          window.addEventListener('resize', positionMenu);
+          document.fonts?.addEventListener('loadingdone', positionMenu);
+
+          const openMenu = (index = 0) => {
+            setOpen(true);
+            items[index].focus();
+          };
+
+          const closeAndFocusTrigger = () => {
+            setOpen(false);
+            trigger.focus();
+          };
+
+          trigger.addEventListener('click', () => {
+            if (menu.hidden) openMenu();
+            else closeAndFocusTrigger();
+          });
+
+          trigger.addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+
+            event.preventDefault();
+            openMenu(event.key === 'ArrowDown' ? 0 : items.length - 1);
+          });
+
+          menu.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab' && event.shiftKey) {
+              event.preventDefault();
+              closeAndFocusTrigger();
+              return;
+            }
+            if (event.key === 'Home') {
+              event.preventDefault();
+              items[0].focus();
+              return;
+            }
+            if (event.key === 'End') {
+              event.preventDefault();
+              items[items.length - 1].focus();
+              return;
+            }
+            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+
+            event.preventDefault();
+            const current = items.indexOf(document.activeElement);
+            const direction = event.key === 'ArrowDown' ? 1 : -1;
+            items[(current + direction + items.length) % items.length].focus();
+          });
+
+          dropdown.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || menu.hidden) return;
+
+            event.preventDefault();
+            closeAndFocusTrigger();
+          });
+
+          dropdown.addEventListener('focusout', (event) => {
+            if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) setOpen(false);
+          });
+
+          document.addEventListener('click', (event) => {
+            if (!dropdown.contains(event.target)) setOpen(false);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

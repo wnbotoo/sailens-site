@@ -1,0 +1,287 @@
+---
+import { copy, type Locale } from '../i18n';
+import { samples } from '../samples';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = copy[locale].home;
+const items = samples.map(({ src, scenes }) => ({ src, ...scenes[locale] }));
+const frameAspectClass = 'aspect-[740/640]';
+const arrowClass = [
+  'grid size-11 shrink-0 cursor-pointer place-items-center rounded-full p-0',
+  'border border-solid border-border bg-transparent text-foreground',
+  'hover:border-accent hover:text-accent forced-colors:border-[ButtonText]',
+  'transition-[border-color,color] duration-150 ease-[ease]',
+].join(' ');
+---
+
+<section
+  id="samples"
+  class="mt-[clamp(2.75rem,5.5vw,4.25rem)]"
+  aria-labelledby="samples-title"
+  data-sample-viewer
+>
+  <h2 id="samples-title" class="mb-2 font-heading text-base font-semibold">{t.samplesHeading}</h2>
+  <p id="samples-safety" class="mb-5 max-w-[68ch] text-sm/[1.65] text-pretty text-muted-foreground">
+    {t.samplesNote}{' '}
+    <a
+      class="font-medium text-foreground underline decoration-border underline-offset-[0.25em] transition-colors duration-150 hover:text-accent hover:decoration-accent"
+      href="#safety"
+    >
+      {t.samplesSafetyLink}
+    </a>
+  </p>
+
+  <div class="mb-2 grid grid-cols-2 items-end gap-x-[2.7%] text-center text-sm/[1.35] font-medium text-muted-foreground">
+    <span>{t.sampleOriginal}</span>
+    <span>{t.sampleOverlay}</span>
+  </div>
+
+  <div data-sample-stage class="relative touch-pan-y">
+    {items.map((item, index) => (
+      <figure
+        role="tabpanel"
+        id={`sample-panel-${index + 1}`}
+        aria-labelledby={`sample-tab-${index + 1}`}
+        tabindex="0"
+        hidden={index !== 0}
+        data-sample-panel
+      >
+        {/* The shared 780×744 template places the photo area at (20, 52) with size 740×640. */}
+        <div class:list={[frameAspectClass, 'relative overflow-hidden rounded-xl bg-soft']}>
+          <img
+            class="absolute -start-[2.7027%] -top-[8.125%] h-auto w-[105.4054%] max-w-none"
+            src={item.src}
+            alt={t.sampleAlt(item.title)}
+            aria-describedby="samples-safety"
+            width="780"
+            height="744"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : 'auto'}
+            data-sample-image
+          />
+          <span
+            class="pointer-events-none absolute inset-y-0 start-1/2 w-[2.7027%] -translate-x-1/2 bg-background"
+            aria-hidden="true"
+          ></span>
+        </div>
+
+        <figcaption class="mx-auto mt-3 max-w-[62ch] text-center text-sm/[1.55] text-muted-foreground">
+          <span class="sr-only">{t.sampleLegend}: </span>
+          <ul class="flex list-none flex-wrap items-center justify-center gap-x-4 gap-y-1.5 p-0">
+            {item.legend.map((entry) => (
+              <li class="inline-flex items-center gap-1.5">
+                <span
+                  class="inline-block size-2.5 shrink-0 rounded-full border border-foreground/20 forced-colors:hidden"
+                  style={`background-color: ${entry.color}`}
+                  aria-hidden="true"
+                ></span>
+                <span>{entry.label}</span>
+              </li>
+            ))}
+          </ul>
+        </figcaption>
+      </figure>
+    ))}
+
+    <div class:list={[
+      frameAspectClass,
+      'pointer-events-none absolute inset-x-0 top-0 flex items-end justify-center p-3',
+    ]}>
+      <p
+        class="max-w-lg rounded-lg bg-surface px-3 py-2 text-center text-sm font-medium empty:p-0"
+        role="status"
+        data-sample-status
+        data-loading={t.sampleLoading}
+        data-error={t.sampleError}
+      ></p>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-4 grid max-w-[29rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+    <button type="button" class={arrowClass} data-sample-prev aria-label={t.prevAria}>
+      <span class="size-2 -rotate-45 border-0 border-s-2 border-t-2 border-solid" aria-hidden="true"></span>
+    </button>
+
+    <p class="text-center leading-snug" aria-live="polite" aria-atomic="true">
+      <span class="block font-semibold text-balance" data-sample-caption>{items[0].title}</span>
+      <span class="mt-1 block text-sm text-muted-foreground tabular-nums" data-sample-position>
+        {t.samplePosition(1, items.length)}
+      </span>
+    </p>
+
+    <button type="button" class={arrowClass} data-sample-next aria-label={t.nextAria}>
+      <span class="size-2 rotate-135 border-0 border-s-2 border-t-2 border-solid" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="mx-auto mt-1 grid max-w-[19.25rem] grid-cols-7" role="tablist" aria-label={t.samplesTablistLabel}>
+    {items.map((item, index) => (
+      <button
+        type="button"
+        class="group grid h-11 w-full cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0"
+        role="tab"
+        id={`sample-tab-${index + 1}`}
+        aria-label={item.title}
+        aria-controls={`sample-panel-${index + 1}`}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? '0' : '-1'}
+        data-sample-index={index}
+        data-position={t.samplePosition(index + 1, items.length)}
+      >
+        <span
+          class:list={[
+            'h-2 w-2 rounded-full bg-muted-foreground transition-all duration-150 group-hover:bg-foreground',
+            'group-aria-selected:w-4 group-aria-selected:bg-accent',
+            'forced-colors:border-2 forced-colors:border-solid forced-colors:border-[ButtonText]',
+            'forced-colors:group-aria-selected:border-[Highlight]',
+          ]}
+          aria-hidden="true"
+        ></span>
+      </button>
+    ))}
+  </div>
+</section>
+
+<script>
+  const gallery = document.querySelector('[data-sample-viewer]');
+
+  if (gallery) {
+    const tabs = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-sample-index]'));
+    const panels = Array.from(gallery.querySelectorAll<HTMLElement>('[data-sample-panel]'));
+    const images = Array.from(gallery.querySelectorAll<HTMLImageElement>('[data-sample-image]'));
+    const stage = gallery.querySelector<HTMLElement>('[data-sample-stage]');
+    const caption = gallery.querySelector('[data-sample-caption]');
+    const position = gallery.querySelector('[data-sample-position]');
+    const status = gallery.querySelector<HTMLElement>('[data-sample-status]');
+    let selectedIndex = 0;
+    let requestedIndex = 0;
+    let requestId = 0;
+
+    function setStatus(state?: 'loading' | 'error') {
+      if (!status) return;
+
+      const message = state ? status.dataset[state] ?? '' : '';
+      if (status.textContent !== message) status.textContent = message;
+    }
+
+    function syncImageStatus() {
+      const image = images[selectedIndex];
+      const failed = image.hidden || (image.complete && image.naturalWidth === 0);
+      image.hidden = failed;
+      if (selectedIndex === requestedIndex) {
+        setStatus(failed ? 'error' : image.complete ? undefined : 'loading');
+      }
+    }
+
+    async function select(index: number, focusTab = false) {
+      const nextIndex = (index + tabs.length) % tabs.length;
+      const nextTab = tabs[nextIndex];
+      const currentRequest = ++requestId;
+      requestedIndex = nextIndex;
+
+      if (focusTab) nextTab.focus({ preventScroll: true });
+      if (nextIndex === selectedIndex) {
+        syncImageStatus();
+        return;
+      }
+
+      const image = images[nextIndex];
+      // Start the requested image while its panel is hidden, then swap once it can paint.
+      image.loading = 'eager';
+      if (!image.complete) setStatus('loading');
+      let failed = false;
+      try {
+        await image.decode();
+      } catch {
+        failed = true;
+      }
+      if (currentRequest !== requestId) return;
+
+      tabs[selectedIndex].setAttribute('aria-selected', 'false');
+      tabs[selectedIndex].tabIndex = -1;
+      panels[selectedIndex].hidden = true;
+
+      image.hidden = failed;
+      nextTab.setAttribute('aria-selected', 'true');
+      nextTab.tabIndex = 0;
+      panels[nextIndex].hidden = false;
+      if (caption) caption.textContent = nextTab.getAttribute('aria-label');
+      if (position) position.textContent = nextTab.dataset.position ?? '';
+      selectedIndex = nextIndex;
+      syncImageStatus();
+    }
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => select(index));
+      const onImageSettled = () => {
+        if (index === selectedIndex) syncImageStatus();
+      };
+      images[index].addEventListener('load', onImageSettled);
+      images[index].addEventListener('error', onImageSettled);
+    }
+    syncImageStatus();
+
+    gallery.querySelector<HTMLElement>('[role="tablist"]')?.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+      let index: number;
+      switch (event.key) {
+        case 'ArrowLeft':
+          index = requestedIndex - 1;
+          break;
+        case 'ArrowRight':
+          index = requestedIndex + 1;
+          break;
+        case 'Home':
+          index = 0;
+          break;
+        case 'End':
+          index = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+
+      event.preventDefault();
+      select(index, true);
+    });
+
+    gallery.querySelector('[data-sample-prev]')?.addEventListener('click', () => select(requestedIndex - 1));
+    gallery.querySelector('[data-sample-next]')?.addEventListener('click', () => select(requestedIndex + 1));
+
+    if (stage) {
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      stage.addEventListener(
+        'touchstart',
+        (event) => {
+          if (event.touches.length !== 1) return;
+          startX = event.touches[0].clientX;
+          startY = event.touches[0].clientY;
+          tracking = true;
+        },
+        { passive: true },
+      );
+
+      stage.addEventListener(
+        'touchend',
+        (event) => {
+          if (!tracking || event.changedTouches.length !== 1) return;
+          tracking = false;
+          const dx = event.changedTouches[0].clientX - startX;
+          const dy = event.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            select(requestedIndex + (dx < 0 ? 1 : -1));
+          }
+        },
+        { passive: true },
+      );
+    }
+  }
+</script>

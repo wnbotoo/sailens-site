@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SampleGallery from './SampleGallery.astro';
+import { copy, type Locale } from '../i18n';
+import { operatingEnvelope, release } from '../site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = copy[locale].home;
+
+const actionRowClass = 'mt-[1.9rem] flex flex-wrap items-center gap-x-7 gap-y-[0.9rem]';
+const buttonClass = [
+  'inline-flex min-h-[2.9rem] items-center gap-2 rounded-full border border-solid border-transparent px-6',
+  'bg-accent text-[0.95rem] font-semibold text-accent-foreground hover:bg-accent-hover',
+  'transition-[background-color] duration-150 ease-[ease] forced-colors:border-[ButtonText]',
+].join(' ');
+const inlineLinkClass = [
+  'inline-flex min-h-11 items-center gap-[0.35rem] text-[0.95rem] font-medium text-foreground',
+  'underline decoration-border underline-offset-[0.3em] hover:text-accent hover:decoration-accent',
+  'transition-[color,text-decoration-color] duration-150 ease-[ease]',
+].join(' ');
+const sectionClass = 'border-t border-border py-[clamp(3.25rem,6.5vw,5.25rem)]';
+const sectionTitleClass = [
+  'mb-[1.65rem] font-heading text-[clamp(1.45rem,2.4vw,1.85rem)] leading-[1.2] font-bold',
+  'tracking-[-0.025em] cjk:tracking-[-0.01em]',
+].join(' ');
+const noteClass = 'mt-[0.9rem] text-sm/[1.65] text-muted-foreground';
+---
+
+<Layout locale={locale} page="home" title={t.title} description={t.description}>
+  <section class="pt-[clamp(3rem,7.5vw,6rem)] pb-[clamp(2.75rem,6vw,4.25rem)]" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1
+        id="page-title"
+        class:list={[
+          'max-w-[17ch] font-heading text-[clamp(2.35rem,5vw,3.85rem)] leading-[1.09] font-bold tracking-[-0.035em] text-balance',
+          'cjk:max-w-[16ch] cjk:text-[clamp(2.1rem,4.4vw,3.35rem)] cjk:leading-[1.2] cjk:tracking-[-0.015em]',
+          locale === 'en' && 'max-[24rem]:text-[clamp(2rem,10vw,2.35rem)]',
+        ]}
+        set:html={t.heroTitleHtml}
+      />
+      <p class="intro-copy">{t.heroLead}</p>
+      <div class={actionRowClass}>
+        <a class={buttonClass} href={release.url}>
+          {t.downloadCta} <span aria-hidden="true">↗</span>
+        </a>
+        <a class={inlineLinkClass} href="#safety">
+          {t.ctaSafety} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <SampleGallery {locale} />
+    </div>
+  </section>
+
+  <section class={sectionClass} aria-labelledby="safety">
+    <div class="wrap">
+      <h2 id="safety" class:list={[sectionTitleClass, 'flex items-center gap-2.5']} tabindex="-1">
+        <svg
+          class="size-[1.375rem] shrink-0 text-accent"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M10.4 4.8a1.85 1.85 0 0 1 3.2 0l7.9 13.7a1.85 1.85 0 0 1-1.6 2.8H4.1a1.85 1.85 0 0 1-1.6-2.8z" />
+          <path d="M12 9v4.5" />
+          <circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none" />
+        </svg>
+        <span>{t.safetyTitle}</span>
+      </h2>
+      <ol class="list-none p-0">
+        {t.safetyItems.map((item, i) => (
+          <li
+            class:list={[
+              'grid grid-cols-[1.9rem_1fr] gap-[0.9rem] border-b border-border',
+              'py-[1.15rem] text-[0.98rem] text-muted-foreground first:pt-0 last:border-b-0 last:pb-0',
+            ]}
+          >
+            <span class="pt-[0.2rem] text-[0.85rem] font-semibold text-accent" aria-hidden="true">0{i + 1}</span>
+            <div class="max-w-[68ch] text-pretty">
+              <strong class="font-semibold text-foreground">{item.lead}</strong>
+              {item.body ? ` ${item.body}` : ''}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-5">
+        <a class={inlineLinkClass} href={operatingEnvelope} hreflang="en">
+          {t.operatingEnvelopeLink} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class={sectionClass} id="download-section">
+    <div class="wrap grid grid-cols-2 gap-x-[4.5rem] gap-y-11 compact-content:grid-cols-1">
+      <div>
+        <h2 id="devices" class={sectionTitleClass} tabindex="-1">{t.devicesTitle}</h2>
+        <dl>
+          {t.specs.map((spec) => (
+            <div class="flex justify-between gap-4 border-b border-border py-[0.8rem] text-[0.95rem] first:pt-0">
+              <dt class="text-muted-foreground">{spec.term}</dt>
+              <dd class="text-right font-medium text-foreground">{spec.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class={noteClass}>{t.devicesNote}</p>
+      </div>
+
+      <div>
+        <h2 id="download" class={sectionTitleClass} tabindex="-1">{t.downloadTitle}</h2>
+        <p class="text-[0.98rem] text-muted-foreground">{t.downloadCopy(release.version)}</p>
+        <div class={actionRowClass}>
+          <a class={buttonClass} href={release.url}>
+            {t.downloadCta} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="mt-2 hidden compact-content:block">
+          <a class={inlineLinkClass} href="#devices">{t.devicesLink}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

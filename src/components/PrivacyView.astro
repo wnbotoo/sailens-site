@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { copy, type Locale } from '../i18n';
+import { issueForm, privateReport, release, securityPolicy } from '../site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { privacy: t, footer } = copy[locale];
+---
+
+<Layout locale={locale} page="privacy" title={t.title} description={t.description}>
+  <article class="wrap pb-[clamp(3rem,6vw,4.5rem)]">
+    <header class="pt-[clamp(3rem,7vw,5.25rem)] pb-[clamp(2rem,4vw,3rem)]">
+      <h1 class:list={[
+        'font-heading text-[clamp(2.1rem,4vw,3.1rem)] leading-[1.15] font-bold tracking-[-0.03em] text-balance',
+        'cjk:tracking-[-0.015em]',
+        locale === 'ja' && 'max-[23rem]:text-[1.75rem]',
+      ]}>
+        {t.heading}
+      </h1>
+      <p class="intro-copy">{t.lead(release.version)}</p>
+    </header>
+
+    {t.sections.map((section) => (
+      <section class="border-t border-border py-[2.15rem] [&_p+p]:mt-[0.85rem]" aria-labelledby={section.id}>
+        <h2 id={section.id} class="mb-[0.8rem] font-heading text-[1.25rem] font-semibold" tabindex="-1">{section.heading}</h2>
+        {section.paragraphs.map((paragraph) => (
+          <p class="max-w-[62ch] text-[0.98rem] text-pretty text-muted-foreground">{paragraph}</p>
+        ))}
+        {section.showContactLinks && (
+          <ul class="mt-[0.9rem] list-none p-0">
+            <li><a class="contact-link" href={issueForm}>{t.contactLinks.issues} <span aria-hidden="true">↗</span></a></li>
+            <li><a class="contact-link" href={privateReport}>{t.contactLinks.advisory} <span aria-hidden="true">↗</span></a></li>
+            <li><a class="contact-link" href={securityPolicy}>{footer.securityPolicyLink} <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        )}
+      </section>
+    ))}
+  </article>
+</Layout>

@@ -1,0 +1,160 @@
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source('..');
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant cjk (&:where(:lang(zh-CN), :lang(ja)));
+
+@custom-variant compact-nav {
+  @media (max-width: 52rem) {
+    @slot;
+  }
+}
+
+@custom-variant compact-content {
+  @media (max-width: 48rem) {
+    @slot;
+  }
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-ink);
+  --color-border: var(--line);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --shadow-popover: var(--popover-shadow);
+}
+
+@layer base {
+  :root {
+    @apply scheme-light-dark;
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --soft: #f1efe9;
+    --line: rgba(24, 25, 24, 0.11);
+    --ink: #181918;
+    --muted: #5e625e;
+    --accent: #18574e;
+    --accent-hover: #12443d;
+    --accent-ink: #ffffff;
+    --popover-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.05);
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  :root:lang(zh-CN) {
+    --font-display:
+      'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei',
+      sans-serif;
+    --font-body:
+      'Inter', 'Noto Sans SC', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  :root:lang(ja) {
+    --font-display:
+      'Plus Jakarta Sans', 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+      'Noto Sans CJK JP', 'Yu Gothic', sans-serif;
+    --font-body:
+      'Inter', 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP',
+      'Yu Gothic', sans-serif;
+  }
+
+  :root[data-theme='light'] {
+    @apply scheme-light;
+  }
+
+  :root[data-theme='dark'] {
+    @apply scheme-dark;
+    --bg: #111312;
+    --surface: #181c1a;
+    --soft: #1a1f1d;
+    --line: rgba(240, 242, 239, 0.12);
+    --ink: #f0f2ef;
+    --muted: #98a09b;
+    --accent: #5fc2b1;
+    --accent-hover: #76d1c1;
+    --accent-ink: #0b1917;
+    --popover-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --bg: #111312;
+      --surface: #181c1a;
+      --soft: #1a1f1d;
+      --line: rgba(240, 242, 239, 0.12);
+      --ink: #f0f2ef;
+      --muted: #98a09b;
+      --accent: #5fc2b1;
+      --accent-hover: #76d1c1;
+      --accent-ink: #0b1917;
+      --popover-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth font-sans leading-[1.65] antialiased motion-reduce:scroll-auto;
+  }
+
+  body {
+    @apply m-0 wrap-anywhere transition-[background-color,color] duration-200 ease-[ease];
+  }
+
+  h1,
+  h2,
+  p,
+  figure,
+  ul,
+  ol,
+  dl,
+  dd {
+    @apply m-0;
+  }
+
+  a {
+    @apply no-underline;
+  }
+
+  :focus-visible {
+    @apply rounded-md outline-3 outline-solid outline-accent outline-offset-3 forced-colors:outline-[color:Highlight];
+  }
+
+  [id] {
+    @apply [scroll-margin-block-start:1.5rem];
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      @apply duration-[0.01ms]!;
+    }
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-[min(64rem,calc(100%_-_clamp(2rem,7vw,5.5rem)))];
+}
+
+@utility intro-copy {
+  @apply mt-[1.4rem] max-w-[50ch] text-[clamp(1.05rem,1.4vw,1.125rem)] leading-[1.7] text-muted-foreground;
+}
+
+@utility contact-link {
+  @apply inline-flex min-h-11 items-center gap-[0.4rem] text-[0.92rem] text-foreground;
+  @apply transition-[color] duration-150 ease-[ease] hover:text-accent;
+}
