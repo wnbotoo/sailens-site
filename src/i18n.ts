@@ -87,14 +87,14 @@ export interface SiteCopy {
     specs: { term: string; value: string }[];
     devicesNote: string;
     downloadTitle: string;
-    downloadCopy: (version: string) => string;
+    downloadCopy: string;
     downloadCta: string;
   };
   privacy: {
     title: string;
     description: string;
     heading: string;
-    lead: (version: string) => string;
+    lead: string;
     sections: {
       id: string;
       heading: string;
@@ -123,7 +123,7 @@ export const copy: Record<Locale, SiteCopy> = {
     footer: {
       licenseTitle: 'License',
       licenseNote:
-        'Distributed under AGPL-3.0. v1 bundles Ultralytics YOLO models for on-device inference; full model provenance and attribution notices are maintained in the repository.',
+        'Distributed under AGPL-3.0. The app bundles Ultralytics YOLO models for on-device inference. The repository lists the model sources and attribution.',
       repoLink: 'View source & attribution on GitHub',
       feedbackTitle: 'Feedback & Security',
       issueLink: 'Report an issue on GitHub',
@@ -182,9 +182,9 @@ export const copy: Record<Locale, SiteCopy> = {
         { term: 'Camera', value: 'Rear-facing camera' },
       ],
       devicesNote:
-        'v1 uses semantic segmentation and object detection. Depth estimation is planned for a future release.',
+        'Sailens uses semantic segmentation and object detection. Depth estimation is planned.',
       downloadTitle: 'Download',
-      downloadCopy: (v) => `Find the signed Sailens v${v} APK and release notes on GitHub Releases.`,
+      downloadCopy: 'The APK and release notes are on GitHub Releases.',
       downloadCta: 'Download from GitHub',
     },
     privacy: {
@@ -192,7 +192,7 @@ export const copy: Record<Locale, SiteCopy> = {
       description:
         'Camera usage, on-device frame processing, local storage, speech services, and maintainer contact for the official Sailens Android app.',
       heading: 'Privacy Policy',
-      lead: (v) => `Applies to the official Sailens Android app v${v}.`,
+      lead: 'This policy applies to the official Sailens Android app.',
       sections: [
         {
           id: 'camera',
@@ -247,7 +247,7 @@ export const copy: Record<Locale, SiteCopy> = {
     footer: {
       licenseTitle: '开源许可',
       licenseNote:
-        '本项目以 AGPL-3.0 协议分发。v1 内置 Ultralytics YOLO 模型用于本机推理，完整的模型来源与归属声明见开源仓库。',
+        '本项目以 AGPL-3.0 协议分发。应用内置 Ultralytics YOLO 模型用于本机推理，模型来源与归属声明见开源仓库。',
       repoLink: '在 GitHub 查看源码与归属声明',
       feedbackTitle: '反馈与安全',
       issueLink: '通过 GitHub Issues 反馈使用或兼容问题',
@@ -303,9 +303,9 @@ export const copy: Record<Locale, SiteCopy> = {
         { term: '处理器', value: '64 位 ARM（arm64-v8a）' },
         { term: '相机', value: '后置摄像头' },
       ],
-      devicesNote: 'v1 使用语义分割和物体检测。深度功能留到后续版本。',
+      devicesNote: '应用使用语义分割和物体检测，深度估计仍在规划中。',
       downloadTitle: '下载',
-      downloadCopy: (v) => `在 GitHub Releases 获取 Sailens v${v} 的签名 APK 和版本说明。`,
+      downloadCopy: 'APK 和版本说明见 GitHub Releases。',
       downloadCta: '在 GitHub 下载',
     },
     privacy: {
@@ -313,7 +313,7 @@ export const copy: Record<Locale, SiteCopy> = {
       description:
         'Sailens 官方 Android 版的相机用途、画面处理和保存方式、系统语音服务及维护者联系渠道。',
       heading: '隐私说明',
-      lead: (v) => `适用于 Sailens 官方 Android 版 v${v}。`,
+      lead: '本说明适用于 Sailens 官方 Android 应用。',
       sections: [
         {
           id: 'camera',
@@ -368,7 +368,7 @@ export const copy: Record<Locale, SiteCopy> = {
     footer: {
       licenseTitle: 'ライセンス',
       licenseNote:
-        'AGPL-3.0 ライセンスのもとで配布しています。v1 は端末内推論に Ultralytics YOLO モデルを同梱しており、モデル由来と帰属表示の詳細はリポジトリに記載しています。',
+        'AGPL-3.0 ライセンスのもとで配布しています。端末内推論用の Ultralytics YOLO モデルを同梱しています。モデルの出典と帰属表示はリポジトリに記載しています。',
       repoLink: 'GitHub でソースコードと帰属表示を見る',
       feedbackTitle: 'フィードバック・セキュリティ',
       issueLink: 'GitHub Issues で不具合や互換性を報告',
@@ -425,9 +425,9 @@ export const copy: Record<Locale, SiteCopy> = {
         { term: 'カメラ', value: '背面カメラ' },
       ],
       devicesNote:
-        'v1 ではセマンティックセグメンテーションと物体検出を使用します。深度推定は今後のバージョンで対応予定です。',
+        'Sailens はセマンティックセグメンテーションと物体検出を使用します。深度推定は今後の対応を予定しています。',
       downloadTitle: 'ダウンロード',
-      downloadCopy: (v) => `Sailens v${v} の署名済み APK とリリースノートは GitHub Releases で確認できます。`,
+      downloadCopy: 'APK とリリースノートは GitHub Releases で確認できます。',
       downloadCta: 'GitHub からダウンロード',
     },
     privacy: {
@@ -435,7 +435,7 @@ export const copy: Record<Locale, SiteCopy> = {
       description:
         '公式 Sailens Android アプリにおけるカメラ利用、端末内映像処理、ローカル保存、音声読み上げサービスおよび連絡先について。',
       heading: 'プライバシーポリシー',
-      lead: (v) => `公式 Sailens Android アプリ v${v} に適用されます。`,
+      lead: 'このポリシーは Sailens の公式 Android アプリに適用されます。',
       sections: [
         {
           id: 'camera',

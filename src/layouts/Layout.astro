@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { copy, getPath, localeMeta, locales, publicReportNote, type Locale, type PageKind } from '../i18n';
-import { appSource, issueForm, privateReport, release, securityPolicy } from '../site';
+import { appSource, issueForm, privateReport, releasesUrl, securityPolicy } from '../site';
 
 interface Props {
   locale: Locale;
@@ -136,7 +136,7 @@ const fontsUrl = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;60
           aria-label={t.navLabel}
         >
           <a class={navLinkClass} href={`${homePath}#safety`}>{t.nav.safety}</a>
-          <a class={navLinkClass} href={release.url}>
+          <a class={navLinkClass} href={releasesUrl}>
             {t.nav.download}<span class="ms-1" aria-hidden="true">↗</span>
           </a>
           <a class={navLinkClass} href={privacyPath} aria-current={isHome ? undefined : 'page'}>{t.nav.privacy}</a>

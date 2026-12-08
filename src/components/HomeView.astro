@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SampleGallery from './SampleGallery.astro';
 import { copy, type Locale } from '../i18n';
-import { operatingEnvelope, release } from '../site';
+import { operatingEnvelope, releasesUrl } from '../site';
 
 interface Props {
   locale: Locale;
@@ -44,7 +44,7 @@ const noteClass = 'mt-[0.9rem] text-sm/[1.65] text-muted-foreground';
       />
       <p class="intro-copy">{t.heroLead}</p>
       <div class={actionRowClass}>
-        <a class={buttonClass} href={release.url}>
+        <a class={buttonClass} href={releasesUrl}>
           {t.downloadCta} <span aria-hidden="true">↗</span>
         </a>
         <a class={inlineLinkClass} href="#safety">
@@ -119,9 +119,9 @@ const noteClass = 'mt-[0.9rem] text-sm/[1.65] text-muted-foreground';
 
       <div>
         <h2 id="download" class={sectionTitleClass} tabindex="-1">{t.downloadTitle}</h2>
-        <p class="text-[0.98rem] text-muted-foreground">{t.downloadCopy(release.version)}</p>
+        <p class="text-[0.98rem] text-muted-foreground">{t.downloadCopy}</p>
         <div class={actionRowClass}>
-          <a class={buttonClass} href={release.url}>
+          <a class={buttonClass} href={releasesUrl}>
             {t.downloadCta} <span aria-hidden="true">↗</span>
           </a>
         </div>

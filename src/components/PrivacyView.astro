@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { copy, type Locale } from '../i18n';
-import { issueForm, privateReport, release, securityPolicy } from '../site';
+import { issueForm, privateReport, securityPolicy } from '../site';
 
 interface Props {
   locale: Locale;
@@ -21,7 +21,7 @@ const { privacy: t, footer } = copy[locale];
       ]}>
         {t.heading}
       </h1>
-      <p class="intro-copy">{t.lead(release.version)}</p>
+      <p class="intro-copy">{t.lead}</p>
     </header>
 
     {t.sections.map((section) => (
