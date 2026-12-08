@@ -25,7 +25,7 @@ Run `pnpm build` to generate `dist/` for static hosting.
 
 ## Android Releases
 
-[`src/site.ts`](src/site.ts) defines the version shown on the website and the GitHub Releases page used by every download link. Update `release.version` when the app version changes.
+[`src/site.ts`](src/site.ts) defines the GitHub Releases page used by every download link.
 
 Before publishing the website, verify that the release and its signed APK are visible in a signed-out browser.
 
