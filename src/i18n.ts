@@ -65,6 +65,8 @@ export interface SiteCopy {
     description: string;
     heroTitleHtml: string;
     heroLead: string;
+    projectNote: string;
+    safetySummary: string;
     ctaSafety: string;
     samplesHeading: string;
     samplesNote: string;
@@ -129,19 +131,24 @@ export const copy: Record<Locale, SiteCopy> = {
       issueLink: 'Report an issue on GitHub',
       privateReportLink: 'Privately report a vulnerability',
       securityPolicyLink: 'Security reporting policy',
-      statement: 'Sailens — Walking assistance for blind and low-vision people',
+      statement: 'Sailens — Additional environmental cues for blind and low-vision people',
       privacy: 'Privacy Policy',
     },
     home: {
-      title: 'Sailens — Walking assistance for blind and low-vision people',
+      title: 'Sailens — Additional environmental cues for blind and low-vision people',
       description:
-        'Sailens is a free, open-source Android walking-assistance app for blind and low-vision people, providing on-device speech and vibration cues.',
-      heroTitleHtml: 'Walking assistance for blind and low&#8209;vision&#160;people.',
+        'Sailens is a free, open-source Android project exploring how on-device AI can provide additional environmental cues for blind and low-vision people while walking. It is experimental and does not replace existing mobility aids.',
+      heroTitleHtml: 'A little more awareness on the way ahead.',
       heroLead:
-        'Sailens uses an Android phone’s rear camera to analyze the path ahead locally on your device, providing real-time guidance through speech and vibration.',
+        'Sailens uses an Android phone’s rear camera to analyze parts of the surrounding scene on the device. It provides audio and vibration cues for some objects and surfaces it recognizes.',
+      projectNote:
+        'Sailens is a personal, permanently non-commercial open-source project. It is shared in the hope that these additional cues may be useful to someone.',
+      safetySummary:
+        'Sailens is experimental and may miss objects or make mistakes. No alert does not mean the path is clear. Continue using your usual mobility aids and techniques.',
       ctaSafety: 'Read safety notice',
       samplesHeading: 'On-device analysis samples',
-      samplesNote: 'Visual examples only—Sailens cannot detect stairs, curbs, or drop-offs.',
+      samplesNote:
+        'These examples show selected scene-analysis outputs, not complete obstacle detection. Objects may be missed; stairs, curbs, and drop-offs are not detected.',
       samplesSafetyLink: 'See full safety notice',
       samplesTablistLabel: 'Choose sample output',
       sampleOriginal: 'Original camera view',
@@ -253,19 +260,24 @@ export const copy: Record<Locale, SiteCopy> = {
       issueLink: '通过 GitHub Issues 反馈使用或兼容问题',
       privateReportLink: '私密报告安全漏洞',
       securityPolicyLink: '安全报告说明（英中双语）',
-      statement: 'Sailens — 为盲人和低视力用户提供步行辅助',
+      statement: 'Sailens — 为视障人士提供额外环境提示',
       privacy: '隐私说明',
     },
     home: {
-      title: 'Sailens｜盲人和低视力用户的步行辅助',
+      title: 'Sailens｜为视障人士提供额外环境提示的实验性开源项目',
       description:
-        'Sailens 是面向盲人和低视力用户的免费开源 Android 步行辅助应用，在本机分析前方画面，通过语音和震动提供提示。',
-      heroTitleHtml: '<span class="inline-block break-keep">盲人和低视力用户</span>的步行辅助。',
+        'Sailens 是一款免费的开源 Android 应用，探索利用端侧 AI 为视障人士步行时提供额外环境提示的可能性。它仍处于实验阶段，不能替代现有出行辅助方式。',
+      heroTitleHtml: '让前方环境，多一种感知方式。',
       heroLead:
-        'Sailens 使用 Android 手机的后置摄像头在本机分析前方画面，通过语音和震动提供实时提示。',
+        'Sailens 使用 Android 手机的后置摄像头，在本机分析部分周围环境，并对识别到的某些物体和地面信息提供语音及震动提示。',
+      projectNote:
+        'Sailens 是个人发起、永久非商业的开源公益项目。我们希望这些额外提示能在某些时候为视障人士提供一点帮助。',
+      safetySummary:
+        'Sailens 仍处于实验阶段，AI 可能漏检或误判。没有提示不代表前方安全。请继续使用你熟悉的出行辅助工具和方法。',
       ctaSafety: '阅读安全须知',
       samplesHeading: '本机分析的实景样例',
-      samplesNote: '仅作画面演示——Sailens 无法检测楼梯、路缘和落差。',
+      samplesNote:
+        '这些图片展示的是部分环境分析结果，并不代表应用能够完整识别所有障碍物。物体可能漏检；楼梯、路缘和落差无法检测。',
       samplesSafetyLink: '查看完整安全须知',
       samplesTablistLabel: '切换实景样本',
       sampleOriginal: '相机原图',
@@ -374,19 +386,24 @@ export const copy: Record<Locale, SiteCopy> = {
       issueLink: 'GitHub Issues で不具合や互換性を報告',
       privateReportLink: 'セキュリティ脆弱性を非公開で報告',
       securityPolicyLink: 'セキュリティポリシー（英語・中国語）',
-      statement: 'Sailens — 視覚障害のある方のための歩行支援',
+      statement: 'Sailens — 視覚障害のある方への追加の環境情報',
       privacy: 'プライバシーポリシー',
     },
     home: {
-      title: 'Sailens — 視覚障害のある方のための歩行支援アプリ',
+      title: 'Sailens — 視覚障害のある方への追加の環境情報を探る実験的なオープンソースプロジェクト',
       description:
-        'Sailens は全盲・ロービジョンの方に向けた無料オープンソースの Android 歩行支援アプリです。端末内のみで前方を解析し、音声と振動で案内します。',
-      heroTitleHtml: '視覚障害のある方のための歩行支援。',
+        'Sailens は、歩行中の視覚障害のある方に追加の環境情報を提供できるかを探る、無料・オープンソースの Android アプリです。実験的なツールであり、既存の移動支援手段に代わるものではありません。',
+      heroTitleHtml: '前方の状況を、もう少し知るために。',
       heroLead:
-        'Android スマートフォンの背面カメラで前方を端末内のみで解析し、音声と振動によってリアルタイムに案内します。',
+        'Android スマートフォンの背面カメラで周囲の一部を端末内で解析し、認識できた一部の物体や路面について音声と振動で知らせます。',
+      projectNote:
+        'Sailens は個人が開発・運営する、恒久的に非営利のオープンソースプロジェクトです。追加の情報が、誰かの歩行時に少しでも役立つ可能性を探っています。',
+      safetySummary:
+        'Sailens は実験的なツールであり、物体を見落としたり誤認識したりすることがあります。案内がないことは安全の証明ではありません。これまで使用している移動支援手段や方法を引き続きご利用ください。',
       ctaSafety: '安全上の注意を読む',
       samplesHeading: '端末内解析のサンプル',
-      samplesNote: '表示例です。階段・縁石・段差は検出できません。',
+      samplesNote:
+        'これらは周囲の一部を解析した例であり、すべての障害物を検出できることを示すものではありません。物体を見落とすことがあり、階段・縁石・段差は検出できません。',
       samplesSafetyLink: '安全上の注意をすべて読む',
       samplesTablistLabel: 'サンプル出力を切り替え',
       sampleOriginal: 'カメラの元画像',
