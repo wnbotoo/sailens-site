@@ -43,6 +43,13 @@ const noteClass = 'mt-[0.9rem] text-sm/[1.65] text-muted-foreground';
         set:html={t.heroTitleHtml}
       />
       <p class="intro-copy">{t.heroLead}</p>
+      <p class="mt-4 max-w-[68ch] text-sm/[1.65] text-muted-foreground">{t.projectNote}</p>
+      <p
+        class="mt-6 max-w-[68ch] rounded-lg border border-border bg-soft px-4 py-3 text-sm/[1.65] text-foreground"
+        role="note"
+      >
+        {t.safetySummary}
+      </p>
       <div class={actionRowClass}>
         <a class={buttonClass} href={releasesUrl}>
           {t.downloadCta} <span aria-hidden="true">↗</span>
