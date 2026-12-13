@@ -19,16 +19,16 @@ export function getPath(locale: Locale, page: PageKind): string {
 
 export const perceptionSafety: Record<Locale, { lead: string; body: string }> = {
   en: {
-    lead: 'No alert does not mean the path is clear.',
-    body: 'Sailens cannot detect stairs, curbs, or drop-offs, cannot guide street crossings, and cannot see outside the camera’s field of view. Glass doors, water, and sculptures may be missed—do not rely on it to rule out danger.',
+    lead: 'No alert is not evidence that the path is clear.',
+    body: 'Sailens does not detect stairs, curbs, or drop-offs; does not assess traffic or guide road crossings; and sees only part of the scene within the camera’s field of view. It may also miss or misidentify other objects and hazards. Never rely on it to rule out danger.',
   },
   zh: {
-    lead: '没有提示不等于前方能走。',
-    body: 'Sailens 看不到楼梯、路缘和落差，不能指引过马路，也看不到摄像头视野以外的东西。玻璃门、水面和雕塑这类不常见的物体可能漏检，请不要依赖它排除这些危险。',
+    lead: '没有提示不能证明前方安全。',
+    body: 'Sailens 不检测楼梯、路缘或落差，不评估道路交通，也不提供过马路指引；它只能处理摄像头视野内的部分画面。模型还可能漏掉或误认其他物体和危险。绝不要依靠它排除危险。',
   },
   ja: {
-    lead: '案内がないことは、前方が安全であることを意味しません。',
-    body: '階段・縁石・段差は検出できず、横断歩道の誘導もできません。またカメラの視野外は認識できません。ガラス扉・水面・彫刻など特殊な対象は見落とす可能性があるため、危険の除外には頼らないでください。',
+    lead: '案内がないことは、前方が安全である証拠にはなりません。',
+    body: '階段・縁石・段差は検出せず、交通状況の評価や道路横断の誘導も行いません。また、カメラの視野内の一部しか解析しません。その他の物体や危険を見落としたり、誤認識したりする可能性があります。危険がないことの確認には決して使わないでください。',
   },
 };
 
@@ -131,24 +131,24 @@ export const copy: Record<Locale, SiteCopy> = {
       issueLink: 'Report an issue on GitHub',
       privateReportLink: 'Privately report a vulnerability',
       securityPolicyLink: 'Security reporting policy',
-      statement: 'Sailens — Additional environmental cues for blind and low-vision people',
+      statement: 'Sailens — Experimental environmental cues for blind and low-vision people',
       privacy: 'Privacy Policy',
     },
     home: {
-      title: 'Sailens — Additional environmental cues for blind and low-vision people',
+      title: 'Sailens — Experimental app for limited environmental cues',
       description:
-        'Sailens is a free, open-source Android project exploring how on-device AI can provide additional environmental cues for blind and low-vision people while walking. It is experimental and does not replace existing mobility aids.',
-      heroTitleHtml: 'A little more awareness on the way ahead.',
+        'Sailens is an experimental Android app that attempts to provide limited audio and haptic cues about selected objects and visual features in part of the rear-camera view. It may miss hazards, misidentify objects, or provide delayed, incomplete, incorrect, or no cues. It does not determine route safety.',
+      heroTitleHtml: 'An experiment in limited environmental cues.',
       heroLead:
-        'Sailens uses an Android phone’s rear camera to analyze parts of the surrounding scene on the device. It provides audio and vibration cues for some objects and surfaces it recognizes.',
+        'The app attempts to analyze selected visual features in part of the rear-camera view and may produce limited audio or vibration cues. It does not understand the whole scene or determine whether a route is safe.',
       projectNote:
-        'Sailens is a personal, permanently non-commercial open-source project. It is shared in the hope that these additional cues may be useful to someone.',
+        'Sailens is a personal open-source public-interest project, currently offered free of charge and maintained on a voluntary, non-commercial, best-effort basis. Updates, support, device compatibility, and continued availability are not guaranteed; the project may be paused or discontinued.',
       safetySummary:
-        'Sailens is experimental and may miss objects or make mistakes. No alert does not mean the path is clear. Continue using your usual mobility aids and techniques.',
+        'Sailens is experimental software. It may miss hazards, misidentify objects, or provide delayed, incomplete, incorrect, or no cues. Do not use it to decide whether it is safe to walk or cross a road. Continue using established mobility aids and safety practices.',
       ctaSafety: 'Read safety notice',
       samplesHeading: 'On-device analysis samples',
       samplesNote:
-        'These examples show selected scene-analysis outputs, not complete obstacle detection. Objects may be missed; stairs, curbs, and drop-offs are not detected.',
+        'These examples show selected model outputs only. They do not demonstrate complete detection, reliability, or safety. Objects may be missed; stairs, curbs, and drop-offs are not detected.',
       samplesSafetyLink: 'See full safety notice',
       samplesTablistLabel: 'Choose sample output',
       sampleOriginal: 'Original camera view',
@@ -164,20 +164,20 @@ export const copy: Record<Locale, SiteCopy> = {
       safetyTitle: 'Safety Notice',
       safetyItems: [
         {
-          lead: 'Sailens is an assistive tool and cannot replace a white cane, guide dog, or orientation and mobility training.',
-          body: 'Continue using your familiar methods to confirm the path ahead is safe.',
+          lead: 'Sailens is experimental software, not a navigation system or safety device.',
+          body: 'Do not use it as your primary or sole mobility aid, or to decide whether it is safe to walk, avoid an obstacle, or cross a road. Continue using established mobility aids and practices, including a white cane, guide dog, or orientation and mobility training. Do not reduce or change their use because of Sailens.',
         },
         perceptionSafety.en,
         {
-          lead: 'For walking only.',
-          body: 'Not intended for running or other modes of travel. Hold your phone upright at chest height with the rear camera facing forward.',
+          lead: 'Guidance is intended for walking only, but has not been validated as safe for walking.',
+          body: 'It is not designed for running or other movement. Limited field recordings used a phone held upright at chest height with the rear camera facing forward; other positions have not been evaluated.',
         },
         {
           lead: 'Detection stops when the screen turns off or the app moves to the background.',
           body: 'Nothing is being analyzed while the camera is inactive.',
         },
         {
-          lead: 'All frames are processed on this device and never uploaded.',
+          lead: 'In the current official build, Guidance camera frames are processed on this device and are not sent to a Sailens-operated server.',
         },
       ],
       operatingEnvelopeLink: 'View operating envelope & limitations',
@@ -189,7 +189,7 @@ export const copy: Record<Locale, SiteCopy> = {
         { term: 'Camera', value: 'Rear-facing camera' },
       ],
       devicesNote:
-        'Sailens uses semantic segmentation and object detection. Depth estimation is planned.',
+        'The app uses model-based semantic segmentation and object detection for selected visual features. Its output is not a verified map of safe or walkable ground.',
       downloadTitle: 'Download',
       downloadCopy: 'The APK and release notes are on GitHub Releases.',
       downloadCta: 'Download from GitHub',
@@ -205,8 +205,8 @@ export const copy: Record<Locale, SiteCopy> = {
           id: 'camera',
           heading: 'Camera & Video Frames',
           paragraphs: [
-            'Walking assistance requires camera permission. Sailens uses your phone’s rear-facing camera to observe the path ahead. You can manage or revoke camera permission at any time in Android app settings.',
-            'Live frames are held briefly in memory to identify the ground plane and obstacles. Release builds do not save frames as photos or videos. All processing stays on your device and is never uploaded.',
+            'The Guidance feature requires camera permission. The official app uses the rear-facing camera for on-device model-based analysis of selected visual features. This is experimental analysis, not a complete scene-understanding or safety check. You can manage or revoke camera permission at any time in Android app settings.',
+            'Frames used by Guidance are processed on this device and are not sent to a Sailens-operated server. Release builds do not save frames as photos or videos. This statement concerns camera frames; Android’s selected speech engine or screen reader may handle prompt text according to its own provider and settings.',
           ],
         },
         {
@@ -228,7 +228,7 @@ export const copy: Record<Locale, SiteCopy> = {
           id: 'contact',
           heading: 'Contact',
           paragraphs: [
-            `For privacy questions or usage issues, reach out via GitHub Issues on the app repository. ${publicReportNote.en}`,
+            `For privacy questions or usage issues, reach out via GitHub Issues on the app repository. The maintainers are volunteers and may not be able to respond to every message. ${publicReportNote.en}`,
           ],
           showContactLinks: true,
         },
@@ -260,24 +260,24 @@ export const copy: Record<Locale, SiteCopy> = {
       issueLink: '通过 GitHub Issues 反馈使用或兼容问题',
       privateReportLink: '私密报告安全漏洞',
       securityPolicyLink: '安全报告说明（英中双语）',
-      statement: 'Sailens — 为视障人士提供额外环境提示',
+      statement: 'Sailens — 为视障人士提供实验性环境提示',
       privacy: '隐私说明',
     },
     home: {
       title: 'Sailens｜为视障人士提供额外环境提示的实验性开源项目',
       description:
-        'Sailens 是一款免费的开源 Android 应用，探索利用端侧 AI 为视障人士步行时提供额外环境提示的可能性。它仍处于实验阶段，不能替代现有出行辅助方式。',
-      heroTitleHtml: '让前方环境，多一种感知方式。',
+        'Sailens 是一款实验性的 Android 应用，尝试根据后置摄像头画面中的部分物体和视觉特征提供有限的语音与触觉提示。它可能漏掉危险、误认物体，或给出延迟、不完整、错误的提示，也可能完全没有提示。它不能判断路线是否安全。',
+      heroTitleHtml: '尝试提供有限环境提示的一项实验。',
       heroLead:
-        'Sailens 使用 Android 手机的后置摄像头，在本机分析部分周围环境，并对识别到的某些物体和地面信息提供语音及震动提示。',
+        '应用尝试在本机分析后置摄像头画面中的部分视觉特征，并可能针对部分物体或场景信息提供有限的语音和震动提示。它无法理解完整场景，也不能判断路线是否安全。',
       projectNote:
-        'Sailens 是个人发起、永久非商业的开源公益项目。我们希望这些额外提示能在某些时候为视障人士提供一点帮助。',
+        'Sailens 是个人发起的开源公益项目，目前免费提供，并以志愿、非商业、尽力而为的方式维护。不承诺持续更新、技术支持、设备兼容性或长期可用；项目可能暂停或停止维护。',
       safetySummary:
-        'Sailens 仍处于实验阶段，AI 可能漏检或误判。没有提示不代表前方安全。请继续使用你熟悉的出行辅助工具和方法。',
+        'Sailens 是实验性软件，可能漏掉危险、误认物体，或给出延迟、不完整、错误或缺失的提示。不要依靠它判断是否可以行走或过马路。请继续使用既有出行辅助工具和安全方法。',
       ctaSafety: '阅读安全须知',
       samplesHeading: '本机分析的实景样例',
       samplesNote:
-        '这些图片展示的是部分环境分析结果，并不代表应用能够完整识别所有障碍物。物体可能漏检；楼梯、路缘和落差无法检测。',
+        '这些图片仅展示部分模型输出，不代表应用能够完整识别障碍物，也不构成可靠性或安全性证明。物体可能漏检；楼梯、路缘和落差无法检测。',
       samplesSafetyLink: '查看完整安全须知',
       samplesTablistLabel: '切换实景样本',
       sampleOriginal: '相机原图',
@@ -292,19 +292,19 @@ export const copy: Record<Locale, SiteCopy> = {
       safetyTitle: '安全须知',
       safetyItems: [
         {
-          lead: 'Sailens 是辅助工具，不能替代盲杖、导盲犬或定向行走训练。',
-          body: '请继续用你熟悉的方式确认前方安全。',
+          lead: 'Sailens 是实验性软件，不是导航系统或安全设备。',
+          body: '不要将它作为主要或唯一的出行辅助工具，也不要依靠它判断是否可以行走、避开障碍或过马路。请继续使用既有辅助工具和安全方法，包括盲杖、导盲犬及定向与行走训练。不要因为 Sailens 而减少或改变它们的使用。',
         },
         perceptionSafety.zh,
         {
-          lead: '只在步行时使用，不支持跑步或其他移动方式。',
-          body: '请把手机竖着拿在胸前，后置摄像头朝向前进方向。',
+          lead: 'Guidance 仅面向步行场景，但尚未经过安全步行验证。',
+          body: '它不适用于跑步或其他移动方式。有限的实地录制使用的是竖直拿在胸前、后置摄像头朝向前方的手机；其他持握方式尚未评估。',
         },
         {
           lead: '熄屏或切到后台时，摄像头会停止，什么都没有在检测。',
         },
         {
-          lead: '画面只在这台手机上处理，不会上传。',
+          lead: '官方发行版中的 Guidance 相机画面只在本机处理，不会发送到 Sailens 运营的服务器。',
         },
       ],
       operatingEnvelopeLink: '查看适用范围与局限（英文）',
@@ -315,7 +315,7 @@ export const copy: Record<Locale, SiteCopy> = {
         { term: '处理器', value: '64 位 ARM（arm64-v8a）' },
         { term: '相机', value: '后置摄像头' },
       ],
-      devicesNote: '应用使用语义分割和物体检测，深度估计仍在规划中。',
+      devicesNote: '应用使用模型对部分视觉特征进行语义分割和物体检测；其输出不是经过验证的安全或可通行区域地图。',
       downloadTitle: '下载',
       downloadCopy: 'APK 和版本说明见 GitHub Releases。',
       downloadCta: '在 GitHub 下载',
@@ -331,8 +331,8 @@ export const copy: Record<Locale, SiteCopy> = {
           id: 'camera',
           heading: '相机与画面',
           paragraphs: [
-            '步行辅助需要相机权限。Sailens 通过手机的后置摄像头获取前方画面。你可以在 Android 的应用权限设置中管理相机权限。',
-            '应用将实时画面暂存在内存中，用于识别地面和障碍物。正式版的步行辅助不会将画面保存为照片或录像。画面只在这台手机上处理，不会上传。',
+            'Guidance 功能需要相机权限。官方应用使用后置摄像头在本机对画面中的部分视觉特征进行模型分析。这是实验性分析，不是完整的场景理解或安全检查。你可以在 Android 的应用权限设置中管理或撤销相机权限。',
+            'Guidance 使用的相机画面只在本机处理，不会发送到 Sailens 运营的服务器。正式版不会将画面保存为照片或录像。本说明仅针对相机画面；Android 所选的语音引擎或读屏服务可能按照其自身提供方和设置处理提示文字。',
           ],
         },
         {
@@ -354,7 +354,7 @@ export const copy: Record<Locale, SiteCopy> = {
           id: 'contact',
           heading: '联系维护者',
           paragraphs: [
-            `隐私疑问和使用问题可通过发行仓的 GitHub Issues 联系维护者。${publicReportNote.zh}`,
+            `隐私疑问和使用问题可通过发行仓的 GitHub Issues 联系维护者。维护者为志愿者，可能无法回复每一条消息。${publicReportNote.zh}`,
           ],
           showContactLinks: true,
         },
@@ -386,24 +386,24 @@ export const copy: Record<Locale, SiteCopy> = {
       issueLink: 'GitHub Issues で不具合や互換性を報告',
       privateReportLink: 'セキュリティ脆弱性を非公開で報告',
       securityPolicyLink: 'セキュリティポリシー（英語・中国語）',
-      statement: 'Sailens — 視覚障害のある方への追加の環境情報',
+      statement: 'Sailens — 視覚障害のある方への実験的な環境情報提示',
       privacy: 'プライバシーポリシー',
     },
     home: {
-      title: 'Sailens — 視覚障害のある方への追加の環境情報を探る実験的なオープンソースプロジェクト',
+      title: 'Sailens — 視覚障害のある方への実験的な環境情報提示アプリ',
       description:
-        'Sailens は、歩行中の視覚障害のある方に追加の環境情報を提供できるかを探る、無料・オープンソースの Android アプリです。実験的なツールであり、既存の移動支援手段に代わるものではありません。',
-      heroTitleHtml: '前方の状況を、もう少し知るために。',
+        'Sailens は実験的な Android アプリです。背面カメラの映像に含まれる一部の物体や視覚的特徴について、限られた音声・振動による情報提示を試みます。危険を見落としたり、物体を誤認識したり、遅延・不完全・誤った案内、または案内がまったく出ない場合があります。経路の安全性を判断するものではありません。',
+      heroTitleHtml: '限られた環境情報の提示を試みる実験。',
       heroLead:
-        'Android スマートフォンの背面カメラで周囲の一部を端末内で解析し、認識できた一部の物体や路面について音声と振動で知らせます。',
+        '背面カメラの映像に含まれる一部の視覚的特徴を端末内で解析し、限られた音声・振動による情報を提示することを試みます。シーン全体を理解したり、経路の安全性を判断したりするものではありません。',
       projectNote:
-        'Sailens は個人が開発・運営する、恒久的に非営利のオープンソースプロジェクトです。追加の情報が、誰かの歩行時に少しでも役立つ可能性を探っています。',
+        'Sailens は個人によるオープンソースの公益プロジェクトです。現在は無料で提供し、ボランティアによる非営利・可能な範囲での保守を行っています。継続的な更新、サポート、端末互換性、提供継続は保証されず、プロジェクトを一時停止または終了する場合があります。',
       safetySummary:
-        'Sailens は実験的なツールであり、物体を見落としたり誤認識したりすることがあります。案内がないことは安全の証明ではありません。これまで使用している移動支援手段や方法を引き続きご利用ください。',
+        'Sailens は実験的なソフトウェアです。危険を見落としたり、物体を誤認識したり、遅延・不完全・誤った案内、または案内が出ない場合があります。歩行や道路横断の安全判断には使用しないでください。これまでの移動支援手段と安全確認方法を引き続きご利用ください。',
       ctaSafety: '安全上の注意を読む',
       samplesHeading: '端末内解析のサンプル',
       samplesNote:
-        'これらは周囲の一部を解析した例であり、すべての障害物を検出できることを示すものではありません。物体を見落とすことがあり、階段・縁石・段差は検出できません。',
+        'これらは一部のモデル出力例にすぎず、すべての障害物を検出できることや、信頼性・安全性を示すものではありません。物体を見落とすことがあり、階段・縁石・段差は検出できません。',
       samplesSafetyLink: '安全上の注意をすべて読む',
       samplesTablistLabel: 'サンプル出力を切り替え',
       sampleOriginal: 'カメラの元画像',
@@ -418,19 +418,19 @@ export const copy: Record<Locale, SiteCopy> = {
       safetyTitle: '安全上の注意',
       safetyItems: [
         {
-          lead: 'Sailens は補助ツールであり、白杖・盲導犬・歩行訓練の代わりにはなりません。',
-          body: 'これまで通り、ご自身の慣れた方法で前方の安全を確認してください。',
+          lead: 'Sailens は実験的なソフトウェアであり、ナビゲーションシステムや安全装置ではありません。',
+          body: '主たる、または唯一の移動支援手段として使用しないでください。歩行、障害物の回避、道路横断が安全かどうかの判断にも使用しないでください。白杖・盲導犬・歩行訓練など、これまでの移動支援手段や安全確認方法を引き続きご利用ください。Sailens を理由にそれらの使用を減らしたり変更したりしないでください。',
         },
         perceptionSafety.ja,
         {
-          lead: '歩行時のみご使用ください。',
-          body: '走行やその他の移動手段には対応していません。背面カメラを進行方向に向け、スマートフォンを胸の前で縦に持ってください。',
+          lead: 'Guidance は歩行時のみを想定していますが、安全な歩行に使用できることは検証されていません。',
+          body: '走行やその他の移動方法向けには設計されていません。限られた実地録画では、背面カメラを前方に向けてスマートフォンを胸の高さで縦に保持しました。それ以外の持ち方は評価されていません。',
         },
         {
           lead: '画面がオフになったりバックグラウンドへ移行するとカメラは停止し、検出は行われません。',
         },
         {
-          lead: '映像はこの端末内でのみ処理され、外部にアップロードされることはありません。',
+          lead: '公式版の Guidance で使用するカメラ映像は端末内で処理され、Sailens が運営するサーバーには送信されません。',
         },
       ],
       operatingEnvelopeLink: '適用範囲と制限事項を見る（英語）',
@@ -442,7 +442,7 @@ export const copy: Record<Locale, SiteCopy> = {
         { term: 'カメラ', value: '背面カメラ' },
       ],
       devicesNote:
-        'Sailens はセマンティックセグメンテーションと物体検出を使用します。深度推定は今後の対応を予定しています。',
+        '一部の視覚的特徴を対象に、モデルによるセマンティックセグメンテーションと物体検出を行います。その出力は安全な経路や歩行可能な地面を示す検証済みの地図ではありません。',
       downloadTitle: 'ダウンロード',
       downloadCopy: 'APK とリリースノートは GitHub Releases で確認できます。',
       downloadCta: 'GitHub からダウンロード',
@@ -458,8 +458,8 @@ export const copy: Record<Locale, SiteCopy> = {
           id: 'camera',
           heading: 'カメラと映像フレーム',
           paragraphs: [
-            '歩行支援機能にはカメラ権限が必要です。Sailens はスマートフォンの背面カメラから前方の映像を取得します。カメラ権限は Android のアプリ設定からいつでも管理・取り消しできます。',
-            'ライブ映像は地面や障害物の認識のためにメモリ上でのみ一時処理されます。正式版の歩行支援では写真や動画として保存せず、すべての処理は端末内で完結しアップロードされません。',
+            'Guidance 機能にはカメラ権限が必要です。公式アプリは背面カメラの映像を端末内でモデル解析し、選択された視覚的特徴を処理します。これは実験的な解析であり、シーン全体の理解や安全確認を行うものではありません。カメラ権限は Android のアプリ設定からいつでも管理・取り消しできます。',
+            'Guidance に使用するカメラ映像は端末内で処理され、Sailens が運営するサーバーには送信されません。正式版では写真や動画として保存されません。この説明はカメラ映像に関するものです。Android で選択した音声エンジンやスクリーンリーダーは、それぞれの提供元や設定に従って案内テキストを処理する場合があります。',
           ],
         },
         {
@@ -481,7 +481,7 @@ export const copy: Record<Locale, SiteCopy> = {
           id: 'contact',
           heading: 'お問い合わせ',
           paragraphs: [
-            `プライバシーや利用に関するご質問は、アプリリポジトリの GitHub Issues よりご連絡ください。${publicReportNote.ja}`,
+            `プライバシーや利用に関するご質問は、アプリリポジトリの GitHub Issues よりご連絡ください。メンテナーはボランティアであり、すべてのお問い合わせに返信できるとは限りません。${publicReportNote.ja}`,
           ],
           showContactLinks: true,
         },
