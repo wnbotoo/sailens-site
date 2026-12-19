@@ -24,7 +24,7 @@ const COLORS = {
 
 export const samples: SampleImage[] = [
   {
-    src: '/sailens-sample-01.webp',
+    src: '/sailens-sample-03.webp',
     scenes: {
       en: {
         title: 'Tree-lined path',
@@ -53,7 +53,7 @@ export const samples: SampleImage[] = [
     },
   },
   {
-    src: '/sailens-sample-02.webp',
+    src: '/sailens-sample-05.webp',
     scenes: {
       en: {
         title: 'Sidewalk with parked bicycles',
@@ -82,7 +82,7 @@ export const samples: SampleImage[] = [
     },
   },
   {
-    src: '/sailens-sample-03.webp',
+    src: '/sailens-sample-04.webp',
     scenes: {
       en: {
         title: 'Indoor corridor with pedestrians',
@@ -111,7 +111,7 @@ export const samples: SampleImage[] = [
     },
   },
   {
-    src: '/sailens-sample-04.webp',
+    src: '/sailens-sample-01.webp',
     scenes: {
       en: {
         title: 'Zebra crossing at an intersection',
@@ -140,7 +140,7 @@ export const samples: SampleImage[] = [
     },
   },
   {
-    src: '/sailens-sample-05.webp',
+    src: '/sailens-sample-02.webp',
     scenes: {
       en: {
         title: 'Road lined with parked cars',
