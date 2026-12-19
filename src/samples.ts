@@ -27,6 +27,64 @@ export const samples: SampleImage[] = [
     src: '/sailens-sample-01.webp',
     scenes: {
       en: {
+        title: 'Zebra crossing at an intersection',
+        legend: [
+          { color: COLORS.road, label: 'Purple: road surface' },
+          { color: COLORS.vegetation, label: 'Green: vegetation' },
+          { color: COLORS.sky, label: 'Blue: sky' },
+        ],
+      },
+      zh: {
+        title: '路口的斑马线',
+        legend: [
+          { color: COLORS.road, label: '紫色：路面' },
+          { color: COLORS.vegetation, label: '绿色：植被' },
+          { color: COLORS.sky, label: '蓝色：天空' },
+        ],
+      },
+      ja: {
+        title: '交差点の横断歩道',
+        legend: [
+          { color: COLORS.road, label: '紫：路面' },
+          { color: COLORS.vegetation, label: '緑：植生' },
+          { color: COLORS.sky, label: '青：空' },
+        ],
+      },
+    },
+  },
+  {
+    src: '/sailens-sample-02.webp',
+    scenes: {
+      en: {
+        title: 'Road lined with parked cars',
+        legend: [
+          { color: COLORS.road, label: 'Purple: road surface' },
+          { color: COLORS.vegetation, label: 'Green: vegetation' },
+          { color: COLORS.car, label: 'Dark blue: cars' },
+        ],
+      },
+      zh: {
+        title: '路边停放的汽车',
+        legend: [
+          { color: COLORS.road, label: '紫色：路面' },
+          { color: COLORS.vegetation, label: '绿色：植被' },
+          { color: COLORS.car, label: '深蓝色：汽车' },
+        ],
+      },
+      ja: {
+        title: '車が並ぶ道路',
+        legend: [
+          { color: COLORS.road, label: '紫：路面' },
+          { color: COLORS.vegetation, label: '緑：植生' },
+          { color: COLORS.car, label: '濃い青：車' },
+        ],
+      },
+    },
+  },
+  {
+    src: '/sailens-sample-03.webp',
+    scenes: {
+      en: {
         title: 'Tree-lined path',
         legend: [
           { color: COLORS.road, label: 'Purple: road surface' },
@@ -53,36 +111,7 @@ export const samples: SampleImage[] = [
     },
   },
   {
-    src: '/sailens-sample-02.webp',
-    scenes: {
-      en: {
-        title: 'Sidewalk with parked bicycles',
-        legend: [
-          { color: COLORS.road, label: 'Purple: road surface' },
-          { color: COLORS.sidewalk, label: 'Bright pink: sidewalk' },
-          { color: COLORS.bicycle, label: 'Dark red: bicycles' },
-        ],
-      },
-      zh: {
-        title: '停着自行车的人行道',
-        legend: [
-          { color: COLORS.road, label: '紫色：路面' },
-          { color: COLORS.sidewalk, label: '亮粉色：人行道' },
-          { color: COLORS.bicycle, label: '深红色：自行车' },
-        ],
-      },
-      ja: {
-        title: '自転車が並ぶ歩道',
-        legend: [
-          { color: COLORS.road, label: '紫：路面' },
-          { color: COLORS.sidewalk, label: '明るいピンク：歩道' },
-          { color: COLORS.bicycle, label: '暗い赤：自転車' },
-        ],
-      },
-    },
-  },
-  {
-    src: '/sailens-sample-03.webp',
+    src: '/sailens-sample-04.webp',
     scenes: {
       en: {
         title: 'Indoor corridor with pedestrians',
@@ -111,59 +140,30 @@ export const samples: SampleImage[] = [
     },
   },
   {
-    src: '/sailens-sample-04.webp',
-    scenes: {
-      en: {
-        title: 'Zebra crossing at an intersection',
-        legend: [
-          { color: COLORS.road, label: 'Purple: road surface' },
-          { color: COLORS.vegetation, label: 'Green: vegetation' },
-          { color: COLORS.sky, label: 'Blue: sky' },
-        ],
-      },
-      zh: {
-        title: '路口的斑马线',
-        legend: [
-          { color: COLORS.road, label: '紫色：路面' },
-          { color: COLORS.vegetation, label: '绿色：植被' },
-          { color: COLORS.sky, label: '蓝色：天空' },
-        ],
-      },
-      ja: {
-        title: '交差点の横断歩道',
-        legend: [
-          { color: COLORS.road, label: '紫：路面' },
-          { color: COLORS.vegetation, label: '緑：植生' },
-          { color: COLORS.sky, label: '青：空' },
-        ],
-      },
-    },
-  },
-  {
     src: '/sailens-sample-05.webp',
     scenes: {
       en: {
-        title: 'Road lined with parked cars',
+        title: 'Sidewalk with parked bicycles',
         legend: [
           { color: COLORS.road, label: 'Purple: road surface' },
-          { color: COLORS.vegetation, label: 'Green: vegetation' },
-          { color: COLORS.car, label: 'Dark blue: cars' },
+          { color: COLORS.sidewalk, label: 'Bright pink: sidewalk' },
+          { color: COLORS.bicycle, label: 'Dark red: bicycles' },
         ],
       },
       zh: {
-        title: '路边停放的汽车',
+        title: '停着自行车的人行道',
         legend: [
           { color: COLORS.road, label: '紫色：路面' },
-          { color: COLORS.vegetation, label: '绿色：植被' },
-          { color: COLORS.car, label: '深蓝色：汽车' },
+          { color: COLORS.sidewalk, label: '亮粉色：人行道' },
+          { color: COLORS.bicycle, label: '深红色：自行车' },
         ],
       },
       ja: {
-        title: '車が並ぶ道路',
+        title: '自転車が並ぶ歩道',
         legend: [
           { color: COLORS.road, label: '紫：路面' },
-          { color: COLORS.vegetation, label: '緑：植生' },
-          { color: COLORS.car, label: '濃い青：車' },
+          { color: COLORS.sidewalk, label: '明るいピンク：歩道' },
+          { color: COLORS.bicycle, label: '暗い赤：自転車' },
         ],
       },
     },
