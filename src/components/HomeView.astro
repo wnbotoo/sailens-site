@@ -102,7 +102,11 @@ const noteClass = 'mt-[0.9rem] text-sm/[1.65] text-muted-foreground';
         ))}
       </ol>
       <div class="mt-5">
-        <a class={inlineLinkClass} href={operatingEnvelope} hreflang="en">
+        <a
+          class={inlineLinkClass}
+          href={locale === 'zh' ? `${operatingEnvelope}?lang=zh` : operatingEnvelope}
+          hreflang={locale === 'zh' ? 'zh-Hans' : 'en'}
+        >
           {t.operatingEnvelopeLink} <span aria-hidden="true">↗</span>
         </a>
       </div>
