@@ -307,7 +307,7 @@ export const copy: Record<Locale, SiteCopy> = {
           lead: '官方发行版中的 Guidance 相机画面只在本机处理，不会发送到 Sailens 运营的服务器。',
         },
       ],
-      operatingEnvelopeLink: '查看适用范围与局限（英文）',
+      operatingEnvelopeLink: '查看适用范围与局限',
       devicesTitle: '设备要求',
       devicesLink: '查看设备要求',
       specs: [

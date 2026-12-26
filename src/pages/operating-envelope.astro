@@ -1,0 +1,6 @@
+---
+import { latestRelease } from '../site';
+
+// Fallback for static previews and hosts without Pages Functions.
+return Astro.redirect(latestRelease, 302);
+---
